@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agência Criativa Web</title>
+  <link rel="stylesheet" href="stayles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">
+        <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true">
+          <rect x="10" y="10" width="80" height="80" rx="16" fill="#0b6efd" />
+          <text x="50" y="62" font-family="Inter, sans-serif" font-size="48" fill="white" text-anchor="middle">AC</text>
+        </svg>
+        <span class="brand">Agência Criativa Web</span>
+      </a>
+
+      <button class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menu">
+        <span class="hamburger"></span>
+      </button>
+
+      <nav id="main-nav" class="nav">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#contato" class="btn-primary">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <picture>
+        <source media="(max-width: 600px)" srcset="images/hero-small.jpg">
+        <source media="(max-width: 1200px)" srcset="images/hero-medium.jpg">
+        <img src="images/hero.jpg" alt="Banner Agência Criativa Web" loading="lazy">
+      </picture>
+      <div class="hero-content container">
+        <h1>Transformamos ideias em experiências digitais</h1>
+        <p>Design estratégico, desenvolvimento sob medida e marcas que conectam com pessoas.</p>
+        <a href="#contato" class="btn-primary">Solicitar orçamento</a>
+      </div>
+    </section>
+
+    <section id="sobre" class="container sobre">
+      <div class="sobre-grid">
+        <div class="sobre-text">
+          <h2>Sobre Nós</h2>
+          <p>Somos a Agência Criativa Web — uma equipe multidisciplinar apaixonada por design e tecnologia. Acreditamos que estética e usabilidade caminham juntas para criar produtos digitais memoráveis. Nosso foco é entregar soluções escaláveis e com alto impacto para seus clientes.</p>
+          <ul>
+            <li>Valorizamos a criatividade e a estratégia</li>
+            <li>Trabalhamos com prazos e metas claras</li>
+            <li>Entregamos soluções otimizadas e acessíveis</li>
+          </ul>
+        </div>
+        <div class="sobre-image">
+          <img src="images/about.jpg" srcset="images/about-small.jpg 600w, images/about.jpg 1200w" sizes="(max-width:900px) 100vw, 50vw" alt="Equipe criativa" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos" class="container servicos">
+      <h2>Serviços</h2>
+      <p class="subtitle">Oferecemos um pacote completo para tirar seu projeto do papel.</p>
+
+      <div class="servicos-grid">
+        <article class="servico-card">
+          <img src="images/service-design.jpg" srcset="images/service-design-small.jpg 480w, images/service-design.jpg 960w" sizes="(max-width:600px) 100vw, 33vw" alt="Design Gráfico" loading="lazy">
+          <h3>Design Gráfico</h3>
+          <p>Identidade visual, materiais de comunicação e peças digitais com foco em conversão.</p>
+        </article>
+
+        <article class="servico-card">
+          <img src="images/service-web.jpg" srcset="images/service-web-small.jpg 480w, images/service-web.jpg 960w" sizes="(max-width:600px) 100vw, 33vw" alt="Desenvolvimento Web" loading="lazy">
+          <h3>Desenvolvimento Web</h3>
+          <p>Sites responsivos, lojas online e aplicações web com boas práticas de performance.</p>
+        </article>
+
+        <article class="servico-card">
+          <img src="images/service-branding.jpg" srcset="images/service-branding-small.jpg 480w, images/service-branding.jpg 960w" sizes="(max-width:600px) 100vw, 33vw" alt="Branding" loading="lazy">
+          <h3>Branding</h3>
+          <p>Construção e posicionamento de marcas para se destacar no mercado.</p>
+        </article>
+
+        <article class="servico-card">
+          <img src="images/service-nft.jpg" srcset="images/service-nft-small.jpg 480w, images/service-nft.jpg 960w" sizes="(max-width:600px) 100vw, 33vw" alt="NFTs e Produtos Digitais" loading="lazy">
+          <h3>Produtos Digitais</h3>
+          <p>Criação de produtos digitais, NFTs, e experiências interativas.</p>
+        </article>
+
+        <article class="servico-card">
+          <img src="images/service-seo.jpg" srcset="images/service-seo-small.jpg 480w, images/service-seo.jpg 960w" sizes="(max-width:600px) 100vw, 33vw" alt="SEO" loading="lazy">
+          <h3>SEO & Performance</h3>
+          <p>Otimização para mecanismos de busca e análise de métricas.</p>
+        </article>
+
+        <article class="servico-card">
+          <img src="images/service-support.jpg" srcset="images/service-support-small.jpg 480w, images/service-support.jpg 960w" sizes="(max-width:600px) 100vw, 33vw" alt="Suporte e manutenção" loading="lazy">
+          <h3>Suporte & Manutenção</h3>
+          <p>Planos de manutenção, atualizações e monitoramento contínuo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="depoimentos" class="container depoimentos">
+      <h2>Depoimentos</h2>
+      <div class="depoimentos-list">
+        <blockquote class="depoimento">
+          <p>"A equipe da Agência Criativa Web elevou a nossa presença digital — resultado: +45% de conversão."</p>
+          <cite>— Maria Silva, CEO @ Loja Bela</cite>
+        </blockquote>
+
+        <blockquote class="depoimento">
+          <p>"Profissionalismo e criatividade. Entregaram dentro do prazo e superaram expectativas."</p>
+          <cite>— João Pereira, Fundador @ StartTec</cite>
+        </blockquote>
+
+        <blockquote class="depoimento">
+          <p>"Design moderno e performance impecável. Atendimento impecável."</p>
+          <cite>— Ana Costa, Diretora de Marketing</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section id="contato" class="container contato">
+      <h2>Contato</h2>
+      <div class="contato-grid">
+        <div class="contato-info">
+          <p>Endereço: Rua Exemplo, 123 — São Paulo, SP</p>
+          <p>Telefone: (11) 99999-9999</p>
+          <p>E-mail: contato@agenciacriativaweb.com</p>
+          <p>Atendimento: Seg — Sex, 9h — 18h</p>
+        </div>
+
+        <form class="contato-form" action="#" method="post" onsubmit="return handleSubmit(event)">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" required minlength="2" placeholder="Seu nome">
+
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" required placeholder="seu@exemplo.com">
+
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="6" required placeholder="Como podemos ajudar?"></textarea>
+
+          <button type="submit" class="btn-primary">Enviar mensagem</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="ano"></span> Agência Criativa Web — Todos os direitos reservados.</p>
+      <nav class="footer-nav">
+        <a href="#">Política de privacidade</a>
+        <a href="#">Termos</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Inserir ano no rodapé
+    document.getElementById('ano').textContent = new Date().getFullYear();
+
+    // Toggle do menu para dispositivos móveis
+    const navToggle = document.querySelector('.nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true' || false;
+      navToggle.setAttribute('aria-expanded', !expanded);
+      mainNav.classList.toggle('open');
+    });
+
+    // Simples handler do formulário (demo)
+    function handleSubmit(e) {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mensagem = document.getElementById('mensagem').value.trim();
+      if (!nome || !email || !mensagem) return false;
+      alert('Obrigado, ' + nome + '! Sua mensagem foi enviada (demo).');
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
