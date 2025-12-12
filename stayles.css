@@ -1,5 +1,11 @@
+/* estilos_refatorados.css
+  Refatorado com BEM, modularização e utilitários.
+  Mantém aliases para compatibilidade com html.
+*/
 
-/* estilos.css - identidade moderna e responsiva */
+/* ======================
+  Variáveise configuração
+  ====================== */
 :root{
   --bg:#0f1724;
   --card:#0b1220;
@@ -9,9 +15,13 @@
   --radius:12px;
   --container-max:1200px;
   --gap:1.25rem;
+  --transition-fast:150ms;
   font-size:16px;
 }
 
+/* ======================
+  Reset / Base
+  ====================== */
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
@@ -25,6 +35,14 @@ body{
   font-size:1rem; /* 16px */
 }
 
+/* Links/buttons acessibilidade */
+a{color:inherit;text-decoration:none}
+a:focus{outline:2px dashed var(--accent);outline-offset:3px}
+button{cursor:pointer;border:0;background:transparent}
+
+/* ======================
+  Utilitarios e containers
+  ====================== */
 .container{
   width:90%;
   max-width:var(--container-max);
@@ -32,6 +50,50 @@ body{
   padding:2rem 0;
 }
 
+/* common botões */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0.6rem 1rem;
+  border-radius:10px;
+  font-weight:700;
+  text-decoration:none;
+  transition:transform var(--transition-fast)ease,box-shadow var(--transition-fast);
+  user-select: none;
+}
+
+.btn-primary{
+  display:inline-block;
+  background:linear-gradient(90deg,var(--accent),#3b82f6);
+  color:white;padding:0.6rem 1rem;border-radius:10px;text-decoration:none;font-weight:700;
+}
+
+.btn--ghost{
+  background:transparent;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+}
+
+/* grid utility */
+.grid{
+  display:grid;
+  gap:var(--gap);
+}
+
+.grid--two{grid-template-columns:repeat(2,1fr);}
+.grid--responsive-1fr{grid-template-columns:1fr;}
+.grid--services{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));}
+
+.u-hidden{display: none !important;}
+.u-center{text-align: center;}
+
+/* ======================
+  Header (BEM:.site-header)
+  ====================== */
+.site-header{padding:0.5rem 0;}
+.site-header__inner,
 .header-inner{
   display:flex;
   align-items:center;
@@ -40,96 +102,216 @@ body{
   padding:1rem 0;
 }
 
-.logo{display:flex;align-items:center;gap:0.75rem;text-decoration:none;color:inherit}
-.logo .brand{font-weight:700;font-size:1.125rem}
+/* Logo */
+.header__logo,.logo{display:flex;align-items:center;gap:0.75rem;text-decoration:none;color:inherit; text-decoration:none;}
+.header__brand,.logo .brand{font-weight:700;font-size:1.125rem}
 
-/* NAV */
-.nav
-.nav-list{
+/* Nav - BEM */
+.nav{position:relative;}
+.nav__list,.nav-list{
   display:flex;
   gap:1rem;
   list-style:none;
-  margin:0;padding:0;align-items:center
+  margin:0;
+  padding:0;
+  align-items:center;
 }
+.nav__link,.nav-list a{
+  color:var(--text);
+  padding:0.5rem 0.75rem;
+  border-radius:8px;
+  font-weight:600;
+  display:inline-block;
+}
+
 .nav-list a{color:var(--text);text-decoration:none;padding:0.5rem 0.75rem;border-radius:8px;font-weight:600}
 .nav-list a:hover{background:rgba(255,255,255,0.03)}
 
-.btn-primary{
-  display:inline-block;
-  background:linear-gradient(90deg,var(--accent),#3b82f6);
-  color:white;padding:0.6rem 1rem;border-radius:10px;text-decoration:none;font-weight:700;
+
+
+/* Mobile toggle (BEM) */
+.header__toggle,.nav-toggle{
+  display:none;
+  background:transparent;
+  border:0;
+  padding:0;
+  width:44px;
+  height:44px;
+  align-items:center;
+  justify-content:center
+}
+.header__toggle .hamburger,.nav-toggle .hamburger{
+  position:relative;
+  display:block;
+  width:22px;
+  height:2px;
+  background:var(--text)
 }
 
-/* mobile hamburger */
-.nav-toggle{display:none;background:transparent;border:0;padding:0;width:44px;height:44px;align-items:center;justify-content:center}
-.nav-toggle .hamburger{position:relative;display:block;width:22px;height:2px;background:var(--text)}
-.nav-toggle .hamburger::before,.nav-toggle .hamburger::after{content:'';position:absolute;left:0;width:22px;height:2px;background:var(--text);transition:transform .25s}
-.nav-toggle .hamburger::before{top:-7px}
-.nav-toggle .hamburger::after{top:7px}
+.header__toggle .hamburger::before,
+.header__toggle .hamburger::after
+.nav-toggle .hamburger::before
+.nav-toggle .hamburger::after{
 
-/* HERO */
-.hero{position:relative;overflow:hidden}
-.hero picture,img{width:100%;height:auto;display:block;object-fit:cover}
-.hero-content{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  text-align:center;max-width:90%;padding:2rem;background:linear-gradient(180deg,rgba(3,7,18,0.45),rgba(3,7,18,0.6));border-radius:14px
+  content:'';position:absolute;left:0;width:22px;height:2px;background:var(--text);transition:transform .25s
+}
+.header__toggle .hamburger::before{top:7px}
+.header__toggle .hamburger::after{top:-7px}
+
+/* =======================
+  HERO (BEM:.hero)
+  =======================*/
+.hero{
+  position:relative;
+  overflow:hidden;
+  min-height:56vh;
+  display: block;
+}
+.hero__midia picture,.hero__media img,.hero picture,.hero img {width:100%;height:auto;display:block;object-fit:cover}
+
+/* Content card inside hero */
+.hero__content,.hero-content{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  max-width:90%;
+  padding:2rem;
+  background:linear-gradient(180deg,rgba(3,7,18,0.45),rgba(3,7,18,0.6));
+  border-radius:14px
 }
 .hero h1{font-size:clamp(1.75rem, 4vw, 2.75rem);margin:0 0 0.5rem}
 .hero p{color:var(--muted);margin:0 0 1rem}
 
-/* SOBRE */
-.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
-.sobre-text h2{margin-top:0}
-.sobre-image img{width:100%;height:auto;border-radius:var(--radius)}
+/* ======================
+  SOBRE (BEM:.sobre)
+  ======================*/
+.sobre{padding:2rem 0}
+.sobre__grid,.sobre-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2rem;
+  align-items:center
+}
+.sobre__text h2{margin-top:0}
+.sobre__image img,.sobre-imagem img{width:100%;height:auto;border-radius:var(--radius);}
 
-/* SERVIÇOS - grid responsivo */
-.servicos-grid{
+/* ==========================
+  SERVIÇOS (BEM:.serviços) 
+  ==========================*/
+
+.servicos{padding:2rem 0}
+.servicos__title{margin:0 0 0,5rem;}
+.services__subtitle,.subtitle{color:var(--muted);margin:0 0 1rem;}
+
+/* Serviços grid */
+.servicos__grid,.servicos-grid,.grid--services{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
   gap:1.25rem;
   align-items:start;
 }
-.servico-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:1rem;border-radius:12px}
-.servico-card img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:0.75rem}
-.servico-card h3{margin:0 0 0.5rem}
 
-/* DEPOIMENTOS */
-.depoimentos-list{display:flex;gap:1rem;flex-wrap:wrap}
-.depoimento{background:rgba(255,255,255,0.02);padding:1rem;border-radius:10px;flex:1 1 260px}
+/* Card (BEM) */
+.card{padding:1rem;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+.card--service,.service-card {padding: 1rem;border-radius:12px;}
+.card__media img,.servico-card img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  border-radius:8px;
+  margin-bottom:0.75rem
+}
+.card__title{margin:0 0 0.5rem;font-weight : 700px;}
+
+/* ===============================
+  DEPOIMENTOS (BEM:.depoimentos)
+  ===============================*/
+.depoimentos{padding:2rem 0}
+.depoimentos__list,.depoimentos-list{
+  display:flex;
+  gap:1rem;
+  flex-wrap:wrap
+}
+.depoimento,.depoimento__item {background:rgba(255,255,255,0.02);padding:1rem;border-radius:10px;flex:1 1 260px}
 .depoimento cite{display:block;margin-top:0.5rem;color:var(--muted);font-size:0.9rem}
 
-/* CONTATO */
-.contato-grid{display:grid;grid-template-columns:1fr 420px;gap:1.5rem;align-items:start}
+/* =======================
+  CONTATO (BEM:.contato
+  =======================*/
+.contato{padding:2rem 0}
+.contato__grid,.contato-grid{
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:1.5rem;
+  align-items:start
+}
 .contato-info p{margin:0 0 0.5rem;color:var(--muted)}
-.contato-form{background:rgba(255,255,255,0.02);padding:1rem;border-radius:10px}
-.contato-form label{display:block;margin:0.25rem 0;font-weight:600}
-.contato-form input,.contato-form textarea{width:100%;padding:0.6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text);resize:vertical}
-.contato-form button{margin-top:0.75rem}
 
-/* FOOTER */
+.form{
+  background:rgba(255,255,255,0.02);
+  padding:1rem;border-radius:10px
+}
+
+.form__label{display:block;margin:0.25rem 0;font-weight:600}
+.form__input,.form__textarea,.contato-form input,.contato-form textarea{
+  width:100%;
+  padding:0.6rem;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.04);
+  background:transparent;
+  color:var(--text);
+  resize:vertical}
+.form__actions{margin-top:0.75rem;}
+
+/* ===========================
+  FOOTER (BEM:.site-footer)
+  ===========================*/
 .site-footer{border-top:1px solid rgba(255,255,255,0.03);padding:1.25rem 0;margin-top:2rem}
-.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:1rem}
-.footer-nav a{margin-left:1rem;color:var(--muted);text-decoration:none}
+.site-footer__inner,.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem
+}
+.site-flooter__nav,.flooter-nav{display:flex;gap:1rem;align-items:center;}
+.site-flooter__nav,.footer-nav a{margin-left:1rem;color:var(--muted);text-decoration:none}
 
-/* Responsividade */
+/* ======================
+  Responsividade
+  ======================*/
+
+  /* Tablet / medium */
 @media (max-width: 980px){
-  .sobre-grid{grid-template-columns:1fr}
-  .contato-grid{grid-template-columns:1fr}
+  .sobre__grid,.sobre-grid{grid-template-columns:1fr;}
+  .contato__grid,.contato-grid{grid-template-columns:1fr;}
+  .site-footer__inner,.footer-inner{flex-direction:column;align-items:flex-start;}
 }
 
+/* Mobile */
 @media (max-width: 720px){
-  .nav-list{display:none}
-  .nav-toggle{display:flex}
-  .nav.open .nav-list{display:flex;flex-direction:column;background:rgba(3,7,18,0.6);position:absolute;right:6%;top:70px;padding:1rem;border-radius:12px;min-width:200px}
-  .header-inner{padding:0.5rem 0}
-  .footer-inner{flex-direction:column;align-items:flex-start}
+ /* show hamburguer */
+  .header__toggler,.nav-toggle{display:flex;}
+
+  /* hide desktop nav by default */
+  .nav__list,.nav-list{display:none;}
+
+ /* hide desktop nav shows via .nav--open modifier (JS toggle this class) */
+  .nav--open,.nav__list {display:flex;}
+
+  .header__inner,.header-inner{padding:0.5rem 0;}
 }
 
+/* Very mobile */
 @media (max-width: 420px){
-  .hero-content{padding:1rem}
-  .servico-card img{height:120px}
+  .hero__content,.hero-content{padding:1rem;}
+  .card__midia img,.servico-card img{height:120px;}
 }
 
-/* Acessibilidade e pequenas animações */
-a:focus{outline:2px dashed var(--accent);outline-offset:3px}
-button{cursor:pointer}
+/* ======================
+  Observações:
+  - O arquivo define tanto as clesses BEM
+  (ex:.site-header__inner, .nav__link) quanto aliases
+  (ex:.header-inner, .nav-list) para que o HTML legado funcione sem alterações.
+  ======================*/
