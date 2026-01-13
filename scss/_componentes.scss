@@ -1,0 +1,47 @@
+/* scss/_componentes.scss */
+
+@use 'sass:math';
+@use 'variaveis';
+@use 'mixins';
+
+.btn {
+  @include mixins.button-base;
+  background: variaveis.$accent;
+  color: #fff;
+
+  &--ghost {
+    background: transparent;
+    color: variaveis.$text;
+  }
+}
+
+.card {
+  @include mixins.card;
+
+  &__title {
+    margin-bottom: variaveis.$gap / 2;
+    font-weight: bold;
+  }
+
+  &__text {
+    color: variaveis.$muted;
+  }
+}
+
+.nav {
+  &__list {
+    @include mixins.flex-center(variaveis.$gap);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__link {
+    padding: math.div(variaveis.$gap, 2) variaveis.$gap;
+    border-radius: variaveis.$radius;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
+}

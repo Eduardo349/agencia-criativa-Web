@@ -1,0 +1,34 @@
+/* scss/_base.scss */
+
+@use 'variaveis';
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: variaveis.$font-base;
+  background: linear-gradient(
+    180deg,
+    variaveis.$bg 0%,
+    darken(variaveis.$bg, 5%) 100%
+  );
+  color: variaveis.$text;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}

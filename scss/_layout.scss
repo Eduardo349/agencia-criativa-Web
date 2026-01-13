@@ -1,0 +1,51 @@
+/* scss/_layout.scss */
+
+@use 'variaveis';
+@use 'mixins';
+
+.container {
+  @include mixins.container;
+}
+
+.site-header {
+  padding: variaveis.$gap 0;
+
+  &__inner {
+    @include mixins.flex-center(variaveis.$gap);
+    justify-content: space-between;
+  }
+}
+
+.hero {
+  position: relative;
+  min-height: 60vh;
+
+  &__content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    padding: variaveis.$gap * 2;
+    border-radius: variaveis.$radius;
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  &__title {
+    font-size: 2.5rem;
+  }
+
+  &__subtitle {
+    color: variaveis.$muted;
+  }
+}
+
+.section {
+  padding: variaveis.$gap * 2 0;
+}
+
+.site-footer {
+  padding: variaveis.$gap;
+  text-align: center;
+  color: variaveis.$muted;
+}
